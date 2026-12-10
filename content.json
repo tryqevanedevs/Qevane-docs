@@ -28,6 +28,33 @@
       ]
     },
     {
+      "id": "token",
+      "group": "Introduction",
+      "title": "$QEVA contract address",
+      "eyebrow": "QEVANE / TOKEN",
+      "intro": "Official token address supplied by the project owner.",
+      "blocks": [
+        {
+          "heading": "Contract address",
+          "code": "0x6d3fa6042b8124144cacb47c7cf87931d999b643"
+        },
+        {
+          "heading": "Verification boundary",
+          "text": "This address is provided as a project reference. It does not establish active token utility, contract audit status, or independent on-chain verification."
+        }
+      ],
+      "links": [
+        [
+          "Official website",
+          "https://qevane.com"
+        ],
+        [
+          "Engineering hub",
+          "https://github.com/tryqevanedevs"
+        ]
+      ]
+    },
+    {
       "id": "architecture",
       "group": "Introduction",
       "title": "System architecture",

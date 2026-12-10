@@ -12,6 +12,14 @@ Static documentation site with searchable navigation, API references, architectu
 
 Intended custom domain: **docs.qevane.com** (Pages and DNS activation pending). See [deployment guide](guides/portal-deployment.md).
 
+## $QEVA — Official contract address
+
+- **Token:** Qevane ($QEVA)
+- **Contract address:** `0x6d3fa6042b8124144cacb47c7cf87931d999b643`
+- **Official website:** [qevane.com](https://qevane.com)
+
+Address supplied by the project owner. This reference does not establish active token utility or validate the contract on-chain.
+
 ## Start here
 
 - [Architecture and boundaries](architecture.md)
