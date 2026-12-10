@@ -15,10 +15,10 @@ Intended custom domain: **docs.qevane.com** (Pages and DNS activation pending). 
 ## $QEVA — Official contract address
 
 - **Token:** Qevane ($QEVA)
-- **Contract address:** `0x6d3fa6042b8124144cacb47c7cf87931d999b643`
+- **Contract address:** Not published
 - **Official website:** [qevane.com](https://qevane.com)
 
-Address supplied by the project owner. This reference does not establish active token utility or validate the contract on-chain.
+The official contract address has not been published. No active token utility is asserted.
 
 ## Start here
 
