@@ -1,0 +1,12 @@
+{
+  "name": "qevane-developer-portal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check portal.js && node --check integrity.js && node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

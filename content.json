@@ -1,0 +1,423 @@
+{
+  "pages": [
+    {
+      "id": "overview",
+      "group": "Introduction",
+      "title": "Engineering overview",
+      "eyebrow": "QEVANE / 01",
+      "intro": "Historical observations, portable evidence, and deterministic content integrity.",
+      "blocks": [
+        {
+          "heading": "Proof Beyond the Present",
+          "text": "Qevane Lens is a browser-native historical evidence workspace. Its companion engineering repositories share a State Capsule format and a local integration pipeline. Historical data is observed through read-only RPC; it is not independently authenticated."
+        },
+        {
+          "heading": "System boundaries",
+          "text": "The current baseline includes local capsule generation, verification, storage and an experimental commitment registry. Production API deployment, full chain proof verification and distributed retention remain engineering targets."
+        }
+      ],
+      "links": [
+        [
+          "Architecture source",
+          "https://github.com/tryqevanedevs/Qevane-docs/blob/main/architecture.md"
+        ],
+        [
+          "Open Lens",
+          "https://qevane.com"
+        ]
+      ]
+    },
+    {
+      "id": "architecture",
+      "group": "Introduction",
+      "title": "System architecture",
+      "eyebrow": "QEVANE / 02",
+      "intro": "Follow the evidence flow from acquisition to preservation.",
+      "architecture": true,
+      "blocks": [
+        {
+          "heading": "Shared format",
+          "text": "Core provides canonical serialization and SHA-256. Protocol constructs a capsule from an observation; Verifier checks the envelope and digest. SDK composes those components and accesses the local Go Archive. Lens shares the evidence format but does not yet use a hosted backend."
+        }
+      ],
+      "links": [
+        [
+          "Integration workflow",
+          "https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/integration.yml"
+        ],
+        [
+          "Architecture reference",
+          "https://github.com/tryqevanedevs/Qevane-docs/blob/main/architecture.md"
+        ]
+      ]
+    },
+    {
+      "id": "quickstart",
+      "group": "Build",
+      "title": "Local quickstart",
+      "eyebrow": "QEVANE / 03",
+      "intro": "Create and inspect a synthetic capsule with the real engineering repositories.",
+      "blocks": [
+        {
+          "heading": "Prerequisites",
+          "text": "Git and Node.js 20+. Python 3 and Go 1.22+ are needed for Indexer and Archive respectively."
+        },
+        {
+          "heading": "Construct a capsule",
+          "code": "git clone https://github.com/tryqevanedevs/Qevane-protocol.git\ncd Qevane-protocol\nnpm install --ignore-scripts\nnode src/cli.js --fixture examples/observation.json > ../capsule.json"
+        },
+        {
+          "heading": "Inspect the result",
+          "code": "cd ..\ngit clone https://github.com/tryqevanedevs/Qevane-verifier.git\ncd Qevane-verifier\nnpm install --ignore-scripts\nnode src/cli.js ../capsule.json"
+        }
+      ],
+      "links": [
+        [
+          "Local integration guide",
+          "https://github.com/tryqevanedevs/Qevane-docs/blob/main/guides/local-integration.md"
+        ]
+      ]
+    },
+    {
+      "id": "capsule",
+      "group": "Protocol",
+      "title": "State Capsule v1",
+      "eyebrow": "QEVANE / 04",
+      "intro": "The shared evidence envelope and deterministic digest rules.",
+      "blocks": [
+        {
+          "heading": "Wire format",
+          "text": "The envelope contains payload, algorithm (SHA-256), and integrity (64 hexadecimal characters). Payload identifies format, provenance, block, scope, coverage, and selected evidence fields."
+        },
+        {
+          "heading": "Canonical serialization",
+          "text": "Recursively sort object keys using JavaScript default ordering; preserve array order and JSON scalar serialization. Hash the UTF-8 bytes with SHA-256. This project-specific format is not RFC 8785. Use finite JSON numbers and safe integer quantities."
+        },
+        {
+          "heading": "Trust boundary",
+          "text": "An internally matching digest is not a proof of source, finality, completeness or authenticity. An independently obtained expected digest is needed to detect a substituted payload that has been rehashed."
+        }
+      ],
+      "links": [
+        [
+          "Wire specification",
+          "https://github.com/tryqevanedevs/Qevane-docs/blob/main/spec/state-capsule-v1.md"
+        ],
+        [
+          "Protocol source",
+          "https://github.com/tryqevanedevs/Qevane-protocol/blob/main/src/index.js"
+        ]
+      ]
+    },
+    {
+      "id": "playground",
+      "group": "Protocol",
+      "title": "Evidence laboratory",
+      "eyebrow": "QEVANE / 05",
+      "intro": "Inspect the checked-in synthetic fixture and verify its canonical payload digest locally in your browser.",
+      "lab": true,
+      "blocks": [
+        {
+          "heading": "Interpretation",
+          "text": "The laboratory computes SHA-256 of the canonical payload and compares it both to the envelope digest and to the pinned reference digest. It does not validate the full schema, authenticate blockchain state or upload any JSON."
+        }
+      ],
+      "links": [
+        [
+          "Reference fixture",
+          "https://github.com/tryqevanedevs/tryqevanedevs/blob/main/examples/capsule.json"
+        ],
+        [
+          "Reference tests",
+          "https://github.com/tryqevanedevs/tryqevanedevs/blob/main/test/reference.test.js"
+        ]
+      ]
+    },
+    {
+      "id": "sdk",
+      "group": "API reference",
+      "title": "Node SDK",
+      "eyebrow": "QEVANE / 06",
+      "intro": "Developer interface for building, checking and preserving State Capsules.",
+      "blocks": [
+        {
+          "heading": "Public interface",
+          "code": "buildCapsule(observation, { source, scope })\nverifyCapsule(capsule, expectedDigest?)\nnew ArchiveClient(baseUrl, { transport }?)\nawait archive.store(capsule)\nawait archive.retrieve(objectId)"
+        },
+        {
+          "heading": "Example",
+          "code": "import { readFileSync } from 'node:fs';\nimport { buildCapsule, verifyCapsule, ArchiveClient } from './src/index.js';\nconst observation = JSON.parse(readFileSync('../Qevane-protocol/examples/observation.json', 'utf8'));\nconst capsule = buildCapsule(observation, { source: 'synthetic-fixture' });\nconst result = verifyCapsule(capsule);\nif (!result.schemaValid || !result.integrityValid) throw Error('Invalid evidence');\nconst archive = new ArchiveClient('http://127.0.0.1:8080');\nconst id = await archive.store(capsule);\nconst restored = await archive.retrieve(id);",
+          "text": "Run inside a local SDK checkout after npm install --ignore-scripts, with Protocol cloned alongside it and Archive running. Packages are not published to npm."
+        }
+      ],
+      "links": [
+        [
+          "SDK implementation",
+          "https://github.com/tryqevanedevs/Qevane-sdk/blob/main/src/index.js"
+        ],
+        [
+          "Type declarations",
+          "https://github.com/tryqevanedevs/Qevane-sdk/blob/main/src/index.d.ts"
+        ]
+      ]
+    },
+    {
+      "id": "verifier",
+      "group": "API reference",
+      "title": "Verification model",
+      "eyebrow": "QEVANE / 07",
+      "intro": "Separate integrity, expected digest matching, and authenticity.",
+      "blocks": [
+        {
+          "heading": "Result properties",
+          "table": [
+            [
+              "Property",
+              "Meaning"
+            ],
+            [
+              "schemaValid",
+              "Basic supported envelope structure"
+            ],
+            [
+              "integrityValid",
+              "Canonical payload digest matches envelope"
+            ],
+            [
+              "expectedDigestMatches",
+              "Optional independent digest match, or null"
+            ],
+            [
+              "chainAuthenticated",
+              "Always false in the current baseline"
+            ]
+          ]
+        },
+        {
+          "heading": "Failure handling",
+          "text": "Malformed scoped fields, invalid optional block hashes, and false authentication claims are rejected. Rehashing a modified capsule may produce a valid internal digest, but it will no longer match the original independently known digest."
+        }
+      ],
+      "links": [
+        [
+          "Verifier source",
+          "https://github.com/tryqevanedevs/Qevane-verifier/blob/main/src/index.js"
+        ],
+        [
+          "Validation tests",
+          "https://github.com/tryqevanedevs/Qevane-verifier/blob/main/test/envelope.test.js"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "group": "API reference",
+      "title": "Archive HTTP API",
+      "eyebrow": "QEVANE / 08",
+      "intro": "Content-addressed storage for raw JSON bytes on a local Go service.",
+      "blocks": [
+        {
+          "heading": "Run locally",
+          "code": "git clone https://github.com/tryqevanedevs/Qevane-archive.git\ncd Qevane-archive\ngo test ./...\ngo run . -dir .qevane-data -listen 127.0.0.1:8080"
+        },
+        {
+          "heading": "Endpoints",
+          "table": [
+            [
+              "Method / path",
+              "Behavior"
+            ],
+            [
+              "POST /objects",
+              "Store valid JSON up to 2 MiB; 201 with objectId"
+            ],
+            [
+              "GET /objects/{id}",
+              "Return raw JSON; 404 when absent, 500 on detected corruption"
+            ]
+          ]
+        },
+        {
+          "heading": "Write request",
+          "code": "curl -H 'Content-Type: application/json' \\\n  --data-binary @capsule.json http://127.0.0.1:8080/objects",
+          "text": "The object ID hashes the exact stored bytes, not the canonical payload. Archive does not authenticate capsule contents. Do not expose publicly without authentication, quotas and TLS."
+        }
+      ],
+      "links": [
+        [
+          "Archive implementation",
+          "https://github.com/tryqevanedevs/Qevane-archive/blob/main/main.go"
+        ]
+      ]
+    },
+    {
+      "id": "indexer",
+      "group": "API reference",
+      "title": "Historical indexer",
+      "eyebrow": "QEVANE / 09",
+      "intro": "Read-only JSON-RPC acquisition with a local SQLite observation store.",
+      "blocks": [
+        {
+          "heading": "CLI",
+          "code": "python3 indexer.py --rpc YOUR_RPC_URL --chain-id CHAIN_ID \\\n  --start 100 --end 100 --db history.sqlite",
+          "text": "Replace placeholders with a trusted RPC URL and the expected chain ID. Each invocation accepts an inclusive range of at most 1,000 blocks, emits JSON Lines, and stores by chain ID and block number. Observations are unauthenticated."
+        },
+        {
+          "heading": "Controls",
+          "text": "RPC response size is bounded. JSON-RPC version and response ID are checked, quantities and hashes are validated, and the optional expected chain ID rejects mismatches. Reorganization and finality handling remain future work."
+        }
+      ],
+      "links": [
+        [
+          "Indexer source",
+          "https://github.com/tryqevanedevs/Qevane-indexer/blob/main/indexer.py"
+        ]
+      ]
+    },
+    {
+      "id": "contracts",
+      "group": "API reference",
+      "title": "Evidence commitments",
+      "eyebrow": "QEVANE / 10",
+      "intro": "Experimental Solidity registry for sender-specific digest commitments.",
+      "blocks": [
+        {
+          "heading": "Interface",
+          "code": "function register(bytes32 digest) external;\nfunction exists(address registrant, bytes32 digest) external view returns (bool);\nfunction registeredAt(address registrant, bytes32 digest) external view returns (uint256);"
+        },
+        {
+          "heading": "Semantics",
+          "text": "Register the canonical SHA-256 payload digest with a 0x prefix. Zero values and duplicate sender/digest registrations are rejected. The record does not prove the truth of an observation. The contract is not audited or deployed."
+        }
+      ],
+      "links": [
+        [
+          "Solidity source",
+          "https://github.com/tryqevanedevs/Qevane-contracts/blob/main/src/EvidenceRegistry.sol"
+        ]
+      ]
+    },
+    {
+      "id": "validation",
+      "group": "Engineering",
+      "title": "Validation & security",
+      "eyebrow": "QEVANE / 11",
+      "intro": "Reproducible tests across the ecosystem, with explicit trust boundaries.",
+      "blocks": [
+        {
+          "heading": "Local integration pipeline",
+          "text": "The GitHub Actions job runs a synthetic RPC server, actual Python Indexer, pinned Node SDK and compiled Go Archive. It tests reference digest reproduction, storage retrieval, tampering and missing objects. Contract tests run separately."
+        },
+        {
+          "heading": "Security model",
+          "text": "Content integrity is not chain authentication. No production service, full state proof, distributed retention or active token utility is inferred from these checks."
+        }
+      ],
+      "links": [
+        [
+          "Integration test results",
+          "https://github.com/tryqevanedevs/tryqevanedevs/actions/workflows/integration.yml"
+        ],
+        [
+          "Pinned source manifest",
+          "https://github.com/tryqevanedevs/tryqevanedevs/blob/main/integration/baseline.json"
+        ],
+        [
+          "Validation guide",
+          "https://github.com/tryqevanedevs/Qevane-docs/blob/main/guides/integration-validation.md"
+        ]
+      ]
+    },
+    {
+      "id": "repositories",
+      "group": "Engineering",
+      "title": "Repository explorer",
+      "eyebrow": "QEVANE / 12",
+      "intro": "Explore the recorded source commits behind the local integration pipeline.",
+      "repositories": true,
+      "blocks": [
+        {
+          "heading": "Source snapshot",
+          "text": "These commits are a reproducible engineering baseline, not a deployment manifest or a release tag."
+        }
+      ],
+      "links": [
+        [
+          "Full engineering profile",
+          "https://github.com/tryqevanedevs"
+        ]
+      ]
+    }
+  ],
+  "fixture": {
+    "payload": {
+      "format": "qevane.state-capsule/1",
+      "source": "synthetic-fixture",
+      "block": {
+        "number": 42,
+        "date": "2023-11-14 22:13",
+        "protocol": "Network blocks",
+        "authenticated": false,
+        "hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "timestamp": 1700000000000,
+        "stateRoot": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "receiptsRoot": "0xcccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "chainId": 1
+      },
+      "scope": [
+        "state"
+      ],
+      "coverage": {
+        "completeness": "selected fields only",
+        "chainWitnesses": false
+      },
+      "state": {
+        "transactionCount": 2,
+        "gasUsed": 100,
+        "gasLimit": 200
+      }
+    },
+    "algorithm": "SHA-256",
+    "integrity": "df3bd90324db9c6873c9c6b5a0a45d612476a9db80d789828cf915ea8db2781b"
+  },
+  "manifest": {
+    "schema": "qevane.local-integration/1",
+    "source": "synthetic-fixture",
+    "repositories": [
+      {
+        "repository": "tryqevanedevs/Qevane-core",
+        "commit": "db6c0098f62f268c750d66413ae278a2007cc0d6"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-protocol",
+        "commit": "4e858a9ac57a1a43b96469229c0ceb03d2c7fd48"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-verifier",
+        "commit": "764cc184b8519929bcc1974a5fee408b072a2985"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-indexer",
+        "commit": "3fe2e9b9579b10b7e2cefef51774b7098a506928"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-sdk",
+        "commit": "c1a5dd1c05bfd7980a0583a415cda25b7af6c4b7"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-archive",
+        "commit": "e4131dfb8f3ca423521baaba9f820a9404d080ae"
+      },
+      {
+        "repository": "tryqevanedevs/Qevane-contracts",
+        "commit": "23296b3c93e698b07a2e3ef431ebc1bd71c037b0"
+      }
+    ],
+    "workflow": ".github/workflows/integration.yml",
+    "limitations": [
+      "No live blockchain or proof authentication",
+      "Local services only",
+      "Commitment contract tested separately"
+    ]
+  }
+}

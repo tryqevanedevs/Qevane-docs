@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { canonical, sha256 } from '../integrity.js';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=JSON.parse(read('content.json'));
+test('reference fixture reproduces canonical digest',async()=>assert.equal(await sha256(canonical(data.fixture.payload)),data.fixture.integrity));
+test('modified reference digest differs',async()=>{const p=structuredClone(data.fixture.payload);p.state.gasUsed++;assert.notEqual(await sha256(canonical(p)),data.fixture.integrity)});
+test('navigation IDs unique and required pages present',()=>{const ids=data.pages.map(p=>p.id);assert.equal(ids.length,new Set(ids).size);for(const id of ['overview','architecture','playground','sdk','archive','validation'])assert.ok(ids.includes(id));for(const p of ['portal.css','portal.js','integrity.js','assets/banner.svg'])assert.ok(existsSync(new URL('../'+p,import.meta.url)))});
+test('canonical key ordering and depth bounds',()=>{assert.equal(canonical({z:1,a:[2,{b:true,a:null}]}),'{"a":[2,{"a":null,"b":true}],"z":1}');let obj={};for(let i=0;i<130;i++)obj={obj};assert.throws(()=>canonical(obj),/nesting/)});

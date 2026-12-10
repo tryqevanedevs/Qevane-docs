@@ -4,6 +4,14 @@
 
 Proof Beyond the Present
 
+## Developer portal
+
+[![Validate portal](https://github.com/tryqevanedevs/Qevane-docs/actions/workflows/portal.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-docs/actions/workflows/portal.yml)
+
+Static documentation site with searchable navigation, API references, architecture explorer, and a browser-local evidence laboratory. Run `python3 -m http.server 8080` from the root for a local preview, and `npm test` with Node.js 22 for validation.
+
+Intended custom domain: **docs.qevane.com** (Pages and DNS activation pending). See [deployment guide](guides/portal-deployment.md).
+
 ## Start here
 
 - [Architecture and boundaries](architecture.md)
@@ -18,4 +26,4 @@ Proof Beyond the Present
 
 This documentation describes the development baseline, not a production network.
 
-Official project domain: [qevane.com](https://qevane.com) (hosting configuration pending).
+Official project domain: [qevane.com](https://qevane.com).
