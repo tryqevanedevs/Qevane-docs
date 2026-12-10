@@ -32,15 +32,15 @@
       "group": "Introduction",
       "title": "$QEVA contract address",
       "eyebrow": "QEVANE / TOKEN",
-      "intro": "Official token address has not been published.",
+      "intro": "Official token address supplied by the project owner.",
       "blocks": [
         {
           "heading": "Contract address",
-          "text": "Not published"
+          "code": "0x855ffd86e147a57a2894fa5bd41b80ccfd15f389"
         },
         {
           "heading": "Verification boundary",
-          "text": "No official address is currently published here. This documentation does not establish active token utility or contract audit status."
+          "text": "This address is provided as a project reference. It does not establish active token utility, contract audit status, or independent on-chain verification."
         }
       ],
       "links": [
