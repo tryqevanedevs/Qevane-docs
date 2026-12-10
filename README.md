@@ -10,6 +10,7 @@ Proof Beyond the Present
 - [State Capsule v1 wire format](spec/state-capsule-v1.md)
 - [Local integration walkthrough](guides/local-integration.md)
 - [Repository map and implementation status](repository-map.md)
+- [Local integration and validation](guides/integration-validation.md)
 
 ## Ecosystem
 
