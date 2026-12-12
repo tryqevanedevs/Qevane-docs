@@ -4,6 +4,14 @@
 
 Proof Beyond the Present
 
+## Official token reference
+
+- **Token:** Qevane ($QEVANE)
+- **Contract address:** `0x0311ffdbbfcb1df9442f323ea6e7574b85e5a123`
+- **Website:** [qevane.com](https://qevane.com)
+
+Project-provided contract address; on-chain deployment and active utility have not been independently verified.
+
 ## Developer portal
 
 [![Validate portal](https://github.com/tryqevanedevs/Qevane-docs/actions/workflows/portal.yml/badge.svg?branch=main)](https://github.com/tryqevanedevs/Qevane-docs/actions/workflows/portal.yml)

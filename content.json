@@ -347,6 +347,33 @@
           "https://github.com/tryqevanedevs"
         ]
       ]
+    },
+    {
+      "id": "token",
+      "group": "Reference",
+      "title": "Official token reference",
+      "eyebrow": "QEVANE / TOKEN",
+      "intro": "Project-provided $QEVANE contract address.",
+      "blocks": [
+        {
+          "heading": "Contract address",
+          "text": "0x0311ffdbbfcb1df9442f323ea6e7574b85e5a123"
+        },
+        {
+          "heading": "Verification boundary",
+          "text": "This address is supplied by the project owner. On-chain deployment and active token utility have not been independently verified."
+        }
+      ],
+      "links": [
+        [
+          "Official website",
+          "https://qevane.com"
+        ],
+        [
+          "GitHub",
+          "https://github.com/tryqevanedevs"
+        ]
+      ]
     }
   ],
   "fixture": {
